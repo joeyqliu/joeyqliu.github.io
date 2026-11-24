@@ -58,6 +58,8 @@ export default function SpinnerGame() {
   const rafs = useRef<Set<number>>(new Set());
 
   // load / persist
+  // localStorage only exists on the client; reading it in an effect (not during
+  // render) avoids a hydration mismatch with the statically exported HTML.
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -67,6 +69,7 @@ export default function SpinnerGame() {
           const valid = parsed
             .filter((p) => STYLES.includes(p.style) && STORIES.includes(p.story))
             .slice(0, MAX_TEAMS);
+          // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
           setTaken(valid);
           setResumedCount(valid.length);
         }
@@ -110,6 +113,9 @@ export default function SpinnerGame() {
 
   const remainingStyles = STYLES.filter((x) => !taken.some((t) => t.style === x));
   const remainingStories = STORIES.filter((x) => !taken.some((t) => t.story === x));
+  // Stable string keys so spin() only re-memoizes when the pools actually change.
+  const stylesKey = remainingStyles.join("|");
+  const storiesKey = remainingStories.join("|");
   const wheelStyles = frozen?.styles ?? remainingStyles;
   const wheelStories = frozen?.stories ?? remainingStories;
   const done =
@@ -275,7 +281,7 @@ export default function SpinnerGame() {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, done, remainingStyles.join("|"), remainingStories.join("|")]);
+  }, [phase, done, stylesKey, storiesKey]);
 
   const nextTeam = useCallback(() => {
     if (phase !== "celebrating") return;
