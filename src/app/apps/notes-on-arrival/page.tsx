@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { APP_NAME, AppPage, BASE_PATH, linkClass } from "./AppPage";
+import { APP_NAME, AppPage } from "./AppPage";
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -18,15 +17,6 @@ export default function NotesOnArrival() {
       <p>
         Lists have checkboxes, so you can check things off as you shop and reset them for next
         time. Your notes stay on your iPhone.
-      </p>
-      <p>
-        <Link href={`${BASE_PATH}/privacy`} className={linkClass}>
-          Privacy policy
-        </Link>
-        {" · "}
-        <Link href={`${BASE_PATH}/support`} className={linkClass}>
-          Support
-        </Link>
       </p>
     </AppPage>
   );

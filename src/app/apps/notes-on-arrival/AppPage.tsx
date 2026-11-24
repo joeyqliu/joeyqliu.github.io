@@ -80,7 +80,9 @@ export function AppPage({
 
         <main className="max-w-[640px] w-full flex flex-col gap-8 pt-4 sm:pt-8 font-[family-name:var(--font-geist)]">
           <header className="flex flex-col gap-2">
-            <p className="text-sm text-[#555555] dark:text-[#999999]">{APP_NAME}</p>
+            {title !== APP_NAME && (
+              <p className="text-sm text-[#555555] dark:text-[#999999]">{APP_NAME}</p>
+            )}
             <h1
               className="text-3xl sm:text-[40px] text-[#111111] dark:text-[#f2f2f2] tracking-tight"
               style={{ fontWeight: 500, lineHeight: 1.05 }}
