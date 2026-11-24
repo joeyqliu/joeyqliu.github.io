@@ -10,14 +10,10 @@ export default function NotesOnArrival() {
   return (
     <AppPage current="overview" title={APP_NAME} meta="For iPhone">
       <p>
-        Notes on Arrival is a notes app that remembers where a note belongs. Add a place to a
-        note, like the store a shopping list is for, and when you get there, the note appears as
-        a notification. Tap it and your list is open.
+        Add a place to a note, like the store a shopping list is for. When you get there, the note
+        appears as a notification.
       </p>
-      <p>
-        Lists have checkboxes, so you can check things off as you shop and reset them for next
-        time. Your notes stay on your iPhone.
-      </p>
+      <p>Lists have checkboxes you can check off and reset. Your notes stay on your iPhone.</p>
     </AppPage>
   );
 }

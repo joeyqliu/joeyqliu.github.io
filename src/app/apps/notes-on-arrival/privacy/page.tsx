@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { APP_NAME, AppPage, BASE_PATH, EmailLink, Section, linkClass } from "../AppPage";
+import { APP_NAME, AppPage, EmailLink, Section, linkClass } from "../AppPage";
 
 const EFFECTIVE_DATE = "November 23, 2026";
 
@@ -14,43 +13,30 @@ export default function Privacy() {
     <AppPage current="privacy" title="Privacy Policy" meta={`Effective ${EFFECTIVE_DATE}`}>
       <Section title="Summary">
         <p>
-          <strong className="text-[#111111] dark:text-[#f2f2f2]" style={{ fontWeight: 600 }}>
-            Notes on Arrival collects no data.
-          </strong>{" "}
-          There are no accounts, no analytics, no ads, no tracking, and no third-party SDKs or
-          code. I don&apos;t run any servers, so there&apos;s nowhere for your data to go.
+          Notes on Arrival collects no data. There are no accounts, analytics, ads, tracking, or
+          third-party code, and I run no servers.
         </p>
-        <p>Notes on Arrival is made by Qizhi Liu, an individual developer.</p>
       </Section>
 
       <Section title="Your notes">
         <p>
-          Your notes, and the places attached to them, are stored only on your iPhone.
-          They&apos;re never sent to me or anyone else. There&apos;s no iCloud sync. If you delete
-          the app, your notes are deleted with it.
+          Notes and their places are stored only on your iPhone and are never sent to me or anyone
+          else. There&apos;s no iCloud sync. Deleting the app deletes them.
         </p>
       </Section>
 
       <Section title="Location">
         <p>
           When you add a place to a note, the app asks for &ldquo;While Using the App&rdquo;
-          location permission.
+          location access.
         </p>
         <p>
-          <strong className="text-[#111111] dark:text-[#f2f2f2]" style={{ fontWeight: 600 }}>
-            Arrival reminders
-          </strong>{" "}
-          are location-based notifications handled by iOS itself, on your iPhone. iOS detects
-          when you arrive and shows the notification. The app itself doesn&apos;t record, store,
-          or transmit your location.
+          iOS handles arrival reminders on your iPhone. The app doesn&apos;t record, store, or send
+          your location.
         </p>
         <p>
-          <strong className="text-[#111111] dark:text-[#f2f2f2]" style={{ fontWeight: 600 }}>
-            Place search:
-          </strong>{" "}
-          when you search for a place or use &ldquo;Current Location&rdquo;, your search text and
-          approximate location are sent to Apple Maps (Apple&apos;s MapKit) to return results.
-          This is governed by{" "}
+          Searching for a place or using &ldquo;Current Location&rdquo; sends your search text and
+          approximate location to Apple Maps to get results, under{" "}
           <a
             href="https://www.apple.com/legal/privacy/"
             target="_blank"
@@ -65,39 +51,29 @@ export default function Privacy() {
 
       <Section title="Notifications">
         <p>
-          Notifications are created locally on your iPhone and don&apos;t pass through any server.
-          There are no push notifications.
+          Notifications are created on your iPhone and don&apos;t pass through any server. There
+          are no push notifications.
         </p>
       </Section>
 
       <Section title="Purchases">
         <p>
-          Notes on Arrival is a paid download. Purchases are handled entirely by Apple through the
-          App Store. I never receive your payment details or any personal information about you.
+          Apple handles purchases through the App Store. I never receive your payment details or
+          personal information.
         </p>
       </Section>
 
       <Section title="Children">
-        <p>
-          The app isn&apos;t directed at children, and it collects no data from anyone, including
-          children.
-        </p>
+        <p>The app isn&apos;t directed at children and collects no data from anyone.</p>
       </Section>
 
       <Section title="Changes to this policy">
-        <p>
-          If this policy changes, I&apos;ll post the update on this page with a new effective
-          date.
-        </p>
+        <p>Updates will be posted here with a new effective date.</p>
       </Section>
 
       <Section title="Contact">
         <p>
-          Questions about privacy? Email me at <EmailLink />. For help using the app, see the{" "}
-          <Link href={`${BASE_PATH}/support`} className={linkClass}>
-            Support page
-          </Link>
-          .
+          <EmailLink />
         </p>
       </Section>
     </AppPage>
