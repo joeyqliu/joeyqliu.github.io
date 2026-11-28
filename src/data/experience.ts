@@ -40,6 +40,10 @@ export const jobs: Job[] = [
       "led the migration of handshake's ci build infrastructure — our most developer-critical platform — off aws ec2 and onto gcp / gke as named project lead from kickoff through cutover. pivoted from static ec2 builders to ephemeral agents running in kubernetes pods, the critical unlock that lets ci scale with engineering headcount. android and linux builders all now run on a kubernetes-native platform with full infrastructure-as-code, modern secrets management, and a stronger security posture. ~$240K/year in cost savings.",
       "diagnosed a year-long silent failure in our nfs-based git cache for ci builds — the refresh cronjob and consumer pods had been mounting mismatched pvcs for months, leaving every build pulling fresh from origin. shipped the minimum-viable fix (aligned pvcs, faster refresh cadence, proper kubernetes fsgroup ownership in place of a hack init container) that captured ~70-80% of the available networking savings for ~1% of the engineering effort. killed my own previously-scoped daemonset rearchitecture in favor of the simpler design, and concurrently retired two orphaned storage volumes (~11 TiB total) found during the audit — ~$39K/year in recurring cost.",
       "as part of the same ci cost initiative, shipped a one-pr opt-in mechanism that turned on bring-your-own-bucket artifact uploads for every pipeline org-wide — a platform-level switch flipped once and adopted across the entire build fleet, completing the ~$180K/year networking savings program.",
+      "researched, proof-of-concepted, and drove the migration of 200+ terraform workspaces from terraform cloud to spacelift in under two months — $100K+/year in saas costs saved.",
+      "found the inefficiencies in our terraform codebase and worked with every engineering team to standardize and unify the repo, saving engineers 2+ hours a week when deploying infrastructure.",
+      "built looker dashboards for service-level visibility into cloud cost and infrastructure spend across r&d.",
+      "rolled out workload identity federation across every gcp project — dynamic, short-lived credentials in place of 250+ stale service account keys.",
     ],
     resume: [
       "Own Handshake's CI platform, the system that builds and tests every code change. Led a multi-quarter move of all CI builds from AWS EC2 to Kubernetes on GCP, where each build runs on its own temporary machine. Cut compute costs by 35%, from $55K to $36K a month, and have run and improved the platform since.",
@@ -117,6 +121,66 @@ export const education: Education[] = [
     dates: "oct 2015 — jun 2019",
     location: "santa cruz, ca",
   },
+];
+
+// Volunteer work — shown on /work only, below jobs.
+export type Volunteer = {
+  org: string;
+  role: string;
+  dates: string;
+  location: string;
+  work: string[];
+  defaultOpen?: boolean;
+};
+
+export const volunteer: Volunteer[] = [
+  {
+    org: "camp blue",
+    role: "cultural exchange lead",
+    dates: "aug 2023",
+    location: "hsinchu, taiwan",
+    work: [
+      "led a group of us college students and post-grads to taiwan for a two-week cultural exchange program, mentoring many of them through their first time abroad.",
+      "organized and ran exchange activities between the us students and taiwanese students.",
+    ],
+  },
+  {
+    org: "camp blue",
+    role: "cultural exchange mentor",
+    dates: "aug 2018",
+    location: "hsinchu, taiwan",
+    work: [
+      "volunteered at an english cultural exchange camp hosted by national tsing hua university and national chiao tung university, leading a group of 6 students through discussions, talks, and social gatherings.",
+      "hosted a talk on how social media and technology shape our lives.",
+    ],
+  },
+  {
+    org: "life university",
+    role: "mentor",
+    dates: "jun 2014",
+    location: "sihanoukville, cambodia",
+    work: [
+      "taught english to elementary and high school students.",
+      "visited rural villages with songs, skits, and dance to connect with the kids and villagers.",
+    ],
+  },
+];
+
+// Skills + languages — shown on /work only, below volunteer.
+export type SkillGroup = { group: string; items: string[] };
+export type Language = { name: string; level: string };
+
+export const skills: SkillGroup[] = [
+  { group: "infrastructure", items: ["terraform", "terragrunt", "spacelift", "terraform cloud", "ansible"] },
+  { group: "cloud", items: ["gcp", "aws"] },
+  { group: "containers", items: ["kubernetes", "gke", "eks", "helm", "docker"] },
+  { group: "programming", items: ["python", "go", "bash", "java", "opa / rego"] },
+  { group: "tooling", items: ["git", "github", "gitlab", "linear", "jira"] },
+];
+
+export const languages: Language[] = [
+  { name: "english", level: "native" },
+  { name: "chinese", level: "working proficiency" },
 ];
 
 export const workJobs = (list: Job[] = jobs): Job[] =>
